@@ -1,0 +1,88 @@
+/*
+  MAKING OF: SIX ALTERNATIVE LOOKS
+  How to try one: in index.html find   <section class="band alt" id="making">
+  and add ONE of these classes:        <section class="band alt opt-a" id="making">
+  (opt-a ... opt-f). Save, look, swap the letter to compare. To go back to the current look, remove the class.
+  Once you choose, either keep this file as it is, or delete the other five options from it.
+  All colours are in the variables at the start of each option, so you can tweak them there.
+  Every option keeps dark text on light colour (or the reverse) so it stays readable.
+*/
+
+/* ---- shared: one colour per group, taken from the tag palette (lavender, mint, sky) ---- */
+#making[class*="opt-"] .cols>div:nth-child(1){--g:#FFB38A;--gw:#FFF0E6}
+#making[class*="opt-"] .cols>div:nth-child(2){--g:#7EDDA0;--gw:#E8F9EE}
+#making[class*="opt-"] .cols>div:nth-child(3){--g:#8FD3FF;--gw:#E6F5FF}
+#making[class*="opt-"] .cols>.thesis-download{--g:#FFD84D;--gw:#FFF6CC}
+#making[class*="opt-"] .process section{background:var(--white);border-color:var(--g)}
+#making[class*="opt-"] .process h4{color:var(--ink)}
+#making[class*="opt-"] .process-img{border-color:var(--g);background:var(--gw)}
+#making[class*="opt-"] .thesis-download h3{color:var(--ink)}
+
+/* ---- A. THREE FAMILIES: each group gets its own colour, no red at all ---- */
+#making.opt-a .cols>div{border-top:6px solid var(--g);padding-top:1rem}
+#making.opt-a .cols>div:not(.thesis-download){background:var(--gw);border-radius:14px;padding:1.25rem}
+#making.opt-a .process section{border:2px solid var(--g)}
+#making.opt-a .thesis-download{background:var(--gw);border:2px solid var(--g)!important}
+
+/* ---- B. STICKERS: playful cards, thick ink outline, offset shadow, tiny tilt (matches the tag cards) ---- */
+#making.opt-b .cols>div{border-top:0;padding-top:0}
+#making.opt-b .cols>div:not(.thesis-download){background:var(--gw)}
+#making.opt-b .process section,
+#making.opt-b .thesis-download{border:2px solid var(--ink)!important;border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+#making.opt-b .process section{background:var(--g)}
+#making.opt-b .process section:nth-child(even){background:var(--gw)}
+#making.opt-b .cols>div:not(.thesis-download){padding:1.25rem;border:2px solid var(--ink);border-radius:20px}
+#making.opt-b .process section:nth-child(odd){transform:rotate(-.6deg)}
+#making.opt-b .process section:nth-child(even){transform:rotate(.6deg)}
+#making.opt-b .process-img{background:var(--white);border-color:var(--ink)}
+#making.opt-b .thesis-download{background:#D8F56B}
+@media (prefers-reduced-motion:reduce){#making.opt-b .process section{transform:none!important}}
+
+/* ---- C. CALM PAPER: white cards, thin grey outline, only a small coloured edge; most quiet and academic ---- */
+#making.opt-c .cols>div{border-top:0;padding-top:0}
+#making.opt-c .cols>div:not(.thesis-download)>h3{display:inline-block;padding:.1rem .6rem;border-radius:99px;background:var(--g);color:var(--ink)}
+#making.opt-c .process section{border:1px solid var(--line);border-top:5px solid var(--g);border-radius:10px;box-shadow:0 1px 0 rgba(35,31,32,.06)}
+#making.opt-c .process-img{border-color:var(--line);background:var(--gw)}
+#making.opt-c .thesis-download{background:var(--white);border:1px solid var(--line)!important;border-left:6px solid var(--g)!important}
+
+/* ---- D. TIMELINE: the six steps become one numbered path, which is also true to the story ---- */
+#making.opt-d .cols{counter-reset:step;position:relative}
+#making.opt-d .cols>div{border-top:0;padding-top:0}
+#making.opt-d .cols>div:not(.thesis-download)>h3{display:inline-block;margin-bottom:.8rem;padding:.2rem .8rem;border-radius:8px;background:var(--g)}
+#making.opt-d .process{position:relative;grid-template-columns:1fr;margin-left:1.4rem;padding-left:2.2rem;border-left:4px dotted var(--g);gap:1.25rem}
+#making.opt-d .process section{counter-increment:step;position:relative;border:2px solid var(--g);background:var(--white)}
+#making.opt-d .process section::before{content:counter(step);position:absolute;left:-3.55rem;top:.9rem;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:50%;background:var(--g);color:var(--ink);border:2px solid var(--ink);font:700 .95rem var(--font-mono)}
+#making.opt-d .thesis-download{background:var(--gw);border:2px dashed var(--ink)!important}
+@media (max-width:520px){
+  #making.opt-d .process{margin-left:.9rem;padding-left:1.6rem}
+  #making.opt-d .process section::before{left:-2.95rem}
+}
+
+/* ---- E. NIGHT KITCHEN: dark band, light-coral headings, pastel cards that glow on the dark ---- */
+#making.opt-e{background:#231F20!important;color:#fff}
+#making.opt-e .eyebrow{color:var(--coral-light)}
+#making.opt-e h2,#making.opt-e .intro{color:#fff}
+#making.opt-e .intro{opacity:.85}
+#making.opt-e .cols>div{border-top:0;padding-top:0}
+#making.opt-e .cols>div:not(.thesis-download)>h3{color:var(--coral-light);font-size:1.35rem}
+#making.opt-e .cols>div:not(.thesis-download)>p{color:#E9E4E4}
+#making.opt-e .process section{background:var(--gw);border:0;border-left:8px solid var(--g)}
+#making.opt-e .process section p{color:var(--ink)}
+#making.opt-e .process-img{background:var(--white)}
+#making.opt-e .thesis-download{background:#FFE066;border:0!important}
+#making.opt-e .thesis-download h3,#making.opt-e .thesis-download p{color:var(--ink)}
+#making.opt-e .thesis-download .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+#making.opt-e .thesis-download .btn:hover{background:#3b3536;border-color:#3b3536}
+
+/* ---- F. SIDE BY SIDE: the three groups become three columns on wide screens, each under a colour ribbon ---- */
+#making.opt-f .cols{grid-template-columns:1fr}
+@media (min-width:1000px){
+  #making.opt-f .cols{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:1.5rem}
+  #making.opt-f .cols>.thesis-download{grid-column:1/-1}
+  #making.opt-f .process{grid-template-columns:1fr}
+}
+#making.opt-f .cols>div{border-top:0;padding-top:0}
+#making.opt-f .cols>div:not(.thesis-download){background:var(--gw);border-radius:16px;padding:0 1.1rem 1.25rem;overflow:hidden}
+#making.opt-f .cols>div:not(.thesis-download)>h3{margin:0 -1.1rem 1rem;padding:.8rem 1.1rem;background:var(--g);font-size:1.2rem}
+#making.opt-f .process section{border:1px solid var(--g)}
+#making.opt-f .thesis-download{background:var(--gw);border:2px solid var(--g)!important}

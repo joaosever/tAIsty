@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tAIsty</title>
+<meta name="description" content="tAIsty: a hybrid food video dataset with 24 authentic food videos and their 24 AI counterparts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e95e53'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%23ffe08a'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b79cff'/%3E%3Ccircle cx='23' cy='16' r='3' fill='%237edda0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- Making-of colour options: add opt-a ... opt-f to the class of <section id="making"> (see the file). Delete this line once you have chosen and merged your favourite into style.css. -->
+<link rel="stylesheet" href="making-options.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <div class="brand-group" aria-label="Project logos">
+        <a class="brand" href="https://relisheu.org/" target="_blank" rel="noopener" aria-label="RELISH project website">
+          <img src="images/relish-logo.png" alt="RELISH" width="632" height="321">
+        </a>
+        <img class="top-logo eu-logo" src="images/eu_logo.jpg" alt="European Union logo">
+        <img class="top-logo hci-logo" src="images/hci-logo.png" alt="HCI logo">
+      </div>
+      <a href="#categories">Categories</a>
+      <a href="#tags">Tags</a>
+      <a href="#videos">Videos</a>
+      <a href="#replicas">Replicas</a>
+      <a href="#making">Making of</a>
+      <a href="#use">Use it</a>
+    </nav>
+    <div class="hero-body">
+      <p class="eyebrow">A RELISH project · hybrid food video dataset</p>
+      <h1 class="title">
+        <span class="name">t<span class="ai">AI</span>sty</span><span class="sr-only">: </span>
+        <span class="full">the <b>hybrid</b> food video dataset: 24 authentic videos and their 24 AI counterparts</span>
+      </h1>
+      <p class="byline">by João Severino</p>
+      <p class="lede"><span class="fill">tAIsty is a hybrid food video dataset consisting of 24 authentic food videos and their respective 24 AI counterparts.
+      With fully categorize items (e.g., caloric content, cultural origin, modality), this dataset is capable
+      of eliciting a wide array of arousal and valence responses, as well as different emotions such as disgust,
+      anger, and fulfillment. Thus, tAIsty surges as a useful companion for ED and HFI studies that aim
+      to research food stimuli experienced across healthy and disordered eating
+      behaviors but also across authentic and synthetic media, whilst changing the picture-viewing paradigm to a more ecologically
+      valid video-viewing approach.</span></p>
+      <p class="facts" id="facts"></p>
+      <div class="actions">
+        <a class="btn" href="#tags">Browse by tag</a>
+        <a class="btn ghost" href="#videos">Browse by video</a>
+        <a class="btn" href="#use">Download the dataset</a>
+        <a class="btn ghost" href="#making">See how we cooked tAIsty</a>
+      </div>
+      <div class="sprinkles" id="sprinkles" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band alt" id="categories">
+    <div class="wrap">
+      <p class="eyebrow">Taxonomy</p>
+      <h2>Categories</h2>
+      <p class="intro">Every video is described with categories. Each category has its own sub-categories (tags), and a category can cover all 24 videos or only some of them. The bars show how the videos are spread.</p>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="tags">
+    <div class="wrap">
+      <p class="eyebrow">Browse</p>
+      <h2>Videos by tag</h2>
+      <div class="results" id="tag-results" aria-live="polite"></div>
+      <div id="tag-groups"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="videos">
+    <div class="wrap">
+      <p class="eyebrow">Browse</p>
+      <h2>Tags by video</h2>
+      <p class="intro">Pick a video to watch it, see all of its tags and download it.</p>
+      <div class="vgrid" id="video-grid"></div>
+      <div class="vdetail" id="video-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="replicas">
+    <div class="wrap">
+      <p class="eyebrow">Do it yourself</p>
+      <h2>Generate your replicas</h2>
+      <p class="intro">For legal reasons we cannot share the 24 AI counterparts. Instead, here are the model and the prompt we used, so you can generate your own replicas from the authentic videos.</p>
+      <div class="spec">
+        <div>
+          <h3>Model</h3>
+          <p class="spec-text"><span class="fill">SeeDance 2.0 Pro </span></p>
+          <p class="spec-text"><span class="fill">As this model is limited to 15s clips, you must: </span></p>
+          <ul>
+            <li>
+              Split the videos into clips (&lt15s).
+            </li>
+            <li>
+              Generate the counterparts of each clip.
+            </li>
+            <li>
+              Clip the AI clips together, smoothing transitions.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Prompt</h3>
+
+          <div class="prompt-card">
+            <p class="prompt-summary">
+              Photorealistic video-to-video replica prompt designed to preserve the original dish,
+              people, eating action, framing, lighting, motion, and physical realism, with negative
+              prompts to avoid stylisation, artefacts, identity drift, malformed anatomy, and unrealistic
+              food behaviour.
+            </p>
+          </div>
+
+          <textarea id="prompt-text" hidden>Photorealistic replica of the reference food video. Be very particular about the start and end frames. Faithfully reproduce
+        the exact dish, ingredients, plating, colours, textures, and portion size
+        shown in the source. Preserve the identity, appearance, and number of
+        people present: same face, same age, same gender, same skin tone, same
+        hair colour and style, same facial features and expression, same body
+        type, same clothing, same accessories, and same posture as in the source.
+        Replicate the exact eating action: same bite, same chewing motion, same
+        mouth movement, same hand-to-mouth trajectory, same utensil grip, and
+        same interaction with the food. Preserve gaze direction, head orientation,
+        and any visible torso or arm positioning identically to the source.
+        Preserve the original camera framing, angle, distance, and focal length.
+        Match the original lighting direction, colour temperature, intensity, and
+        shadow placement on both the food and the person. Reproduce the same
+        background, surface, props, and utensils with identical positioning.
+        Replicate the exact motion: same action, same speed, same trajectory,
+        same duration. Maintain natural physics — realistic steam, condensation,
+        oil sheen, sauce viscosity, crumb behaviour, food deformation, and
+        realistic human anatomy and motion consistent with the source. Neutral,
+        unstylised colour grading matching the original. Real-world depth of
+        field and natural sensor noise. Continuous single take, no cuts, no
+        transitions.
+
+        Negative prompts:
+
+        cartoon, illustration, anime, 3D render, CGI look, plastic texture, waxy
+        surface, uncanny food, distorted proportions, extra fingers, malformed
+        hands, morphing ingredients, melting geometry, floating objects,
+        hallucinated utensils, text, captions, watermark, logo, subtitles,
+        on-screen graphics, lens flare, oversalient sound, oversaturated colours,
+        HDR glow, beauty filter, smoothing filter, cinematic teal-and-orange
+        grading, film grain overlay, vignette, motion blur artefacts, frame
+        interpolation artefacts, duplicated frames, stuttering motion, slow-motion
+        unless in source, time-lapse unless in source, camera shake unless in
+        source, zoom unless in source, pan unless in source, multiple cuts, scene
+        changes, inconsistent lighting, flickering, colour shifts, background
+        people unless in source, hands appearing or disappearing, unrealistic
+        steam, unrealistic liquid physics, levitating food, supernatural elements.
+        Identity drift, face morphing, changing facial features mid-shot, swapped
+        person, different person, additional people, missing person, distorted
+        mouth, malformed teeth, extra teeth, deformed jaw, unnatural chewing, food
+        clipping through face, food passing through cheeks, utensil clipping
+        through mouth, hand merging with face, extra arms, missing fingers,
+        rubbery skin, plastic skin, waxy skin, dead eyes, asymmetric eyes, lazy
+        eye, lip-sync artefacts, exaggerated expression, smiling unless in source,
+        talking unless in source.</textarea>
+
+          <div class="spec-actions">
+            <button class="btn ghost" id="copy-prompt" type="button">Copy the full prompt</button>
+            <span class="hint" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt opt-c" id="making">
+    <div class="wrap">
+      <p class="eyebrow">Development</p>
+      <h2>Making of</h2>
+      <p class="intro">Our three-step recipe for the confection of tAIsty</p>
+      <div class="cols">
+        <div>
+          <h3>Categories</h3>
+          <p>We started from a literature review of food image databases (such as CROCUFID and OLAF) and of research on human-food interaction and eating disorders, taking the food factors that earlier work found important.</p>
+          <div class="process">
+            <section>
+              <h4>Experts <img class="process-img" src="images/experts-icon.png" alt=""></h4>
+              <p>Five domain experts rated how relevant each category was. Every category passed the relevance threshold, and two more were added at the experts' suggestion: color, and hand-held versus utensils.</p>
+            </section>
+            <section>
+              <h4>Labels <img class="process-img" src="images/procedure-icon.png" alt=""></h4>
+              <p>The research team gave every video provisional labels. The final labels were confirmed by an online study with 320 participants, taking the most common answer for each video.</p>
+            </section>
+          </div>
+        </div>
+        <div>
+          <h3>Authentic videos</h3>
+          <p>We wanted food videos where the food, and the sound it makes, are the main focus, with as few distractions from the person on screen as possible.</p>
+          <div class="process">
+            <section>
+              <h4>Collection <img class="process-img" src="images/gather-icon.png" alt=""></h4>
+              <p>We collected clips from as few YouTube channels as possible, searching for terms such as "Mukbang", "ASMR" and "silent", plus "Couple", "POV" and "Cooking" to cover lack of coverage in the two-person, cooking / preparation, and POV categories. Clips needed a neutral scene, little talking, no abrupt cuts and racially diverse hosts. Each lasts at least 15 seconds and about 30 on average.</p>
+            </section>
+            <section>
+              <h4>Selection <img class="process-img" src="images/pick-icon.png" alt=""></h4>
+              <p>We gathered 56 videos, 29 minutes and 8 seconds in total. Said videos were viewed in an online study (N=320) and categorized accordingly to the FoodTAPES scale. A selection score ranked each one by how strong, specific and widely shared the participants' responses were. We kept the 24 videos that cover every category and a wide range of reactions, from disgust to appetite.</p>
+            </section>
+          </div>
+        </div>
+        <div>
+          <h3>AI counterparts</h3>
+          <p>Each authentic video has an AI counterpart that was made to look as close to the original as possible. For legal reasons the counterparts cannot be shared, so go to the "Generate your replicas" section above to see how you can replicate our generation process.</p>
+          <div class="process">
+            <section>
+              <h4>Generation <img class="process-img" src="images/generate-icon.png" alt=""></h4>
+              <p>A video-to-video generative model recreated each video from a detailed prompt. The model can only produce short clips, so every authentic video was split into clips below that limit, replicated one by one and joined back together. Seventeen videos were split in two, six in three, and one was short enough to replicate directly.</p>
+            </section>
+            <section>
+              <h4>How close are they? <img class="process-img" src="images/difference-icon.png" alt=""></h4>
+              <p>On average the AI videos are 2.7 seconds shorter. They show higher edge density (+6.2%) and lower luminance (−6.4%) than the originals, and no other physical property differed significantly. In our user study with 48 participants, self-reports and body signals did not differ noticeably between authentic videos and their AI counterparts.</p>
+            </section>
+          </div>
+        </div>
+        <div class="thesis-download">
+          <h3>Want to see the full cooking process?</h3>
+          <p>Click below to download the full MSc thesis describing how tAIsty and FoodTAPES were developed, and the user study that compared authentic and AI food videos.</p>
+          <a class="btn" href="downloads/Joao_Severino_MSc_thesis.pdf" download>Download the MSc thesis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="use">
+    <div class="wrap">
+      <p class="eyebrow">Materials</p>
+      <h2>Use the dataset</h2>
+      <div class="cols">
+        <div>
+          <h3>Download tAIsty</h3>
+          <p>Get the full dataset: a zip with the 24 authentic videos, named by their titles, plus the table of tags. The AI counterparts cannot be shared; see Generate your replicas to make your own.</p>
+          <button class="btn" id="dataset-btn" type="button">Download the dataset</button>
+          <div class="dl-bar" id="dataset-bar" hidden><i id="dataset-fill"></i></div>
+          <p class="hint" id="dataset-status" aria-live="polite"></p>
+          <p class="small">Prefer a table? Download the tags of every video as a spreadsheet file.</p>
+          <button class="btn ghost" id="csv-btn" type="button">Download the tags (CSV)</button>
+        </div>
+        <div>
+          <h3>How to use it</h3>
+          <ol>
+            <li>Browse by tag or by video to pick the stimuli for your study.</li>
+            <li>Show the videos to your participants and collect self-reported or physiological responses. Our novel FoodTAPES scale is a perfect ingredient for this step!</li>
+            <li>If you need AI counterparts, generate them with the model and prompt above. If a more state-of-the-art model is available in the meanwhile, use it instead! </li>
+          </ol>
+        </div>
+        <div>
+          <h3>Cite and contact</h3>
+          <p>If you use tAIsty in a study, thesis, report, or publication, please cite the MSc thesis below:</p>
+          <p class="small cite-box">
+            Severino, J. L. V. L. (2026). <em>Synthetic Food Triggers: Accessing Emotional, Affective, Perceptual and Physiological Outcomes of Unlabeled AI Replicas of Food Videos</em>. MSc thesis, Universidade de Lisboa.
+          </p>
+          <p class="small">A peer-reviewed citation will be added here once available.</p>
+          <p class="small">Questions? Write to <span class="fill">siuloaoj7@gmail.com</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="funding">
+        <img src="images/eu-funding.png" width="657" height="291" alt="Funded by the European Union. Grant Agreement (2025–2027): 101177427 – RELISH – HORIZON-CL2-2024-HERITAGE-01">
+        <p>Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
+      </div>
+      <div class="partners">
+        <img class="iti" src="images/iti-logo.png" width="924" height="432" alt="Interactive Technologies Institute">
+        <img class="hci" src="images/hci-logo.png" width="169" height="271" alt="HCI logo">
+      </div>
+    </div>
+    <p class="foot-copy">RELISH: Reframing European gastronomy Legacy through Innovation, Sustainability and Heritage · <a href="https://relisheu.org/" target="_blank" rel="noopener">relisheu.org</a> · Copyright © 2026 RELISH</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
